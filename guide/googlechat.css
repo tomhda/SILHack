@@ -1,0 +1,81 @@
+body.guide-view {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guide {
+  width: min(560px, calc(100% - 48px));
+  margin: 48px auto;
+  padding: 40px 44px 36px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.guide-art {
+  display: block;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 20px;
+  object-fit: contain;
+}
+
+.guide-body[hidden] {
+  display: none;
+}
+
+.guide h1 {
+  font-size: 24px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.guide-body > p {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+button.guide-main {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin: 28px 0 10px;
+  border-radius: 10px;
+  font-size: 17px;
+}
+
+.guide-hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.guide-denied {
+  margin-top: 10px;
+  color: #b3261e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.guide-denied[hidden] {
+  display: none;
+}
+
+.guide-later {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.guide-later button {
+  min-width: 120px;
+}
+
+.guide-later p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Chat でも使えます</title>
+  <link rel="stylesheet" href="../options/options.css">
+  <link rel="stylesheet" href="googlechat.css">
+</head>
+<body class="guide-view">
+  <main class="guide">
+    <img class="guide-art" src="../icons/silva-mischief.png" alt="">
+
+    <section id="askView" class="guide-body">
+      <h1>Google Chat でも使えるようになりました</h1>
+      <p>オンにすると、Google Chat と Gmail の中のチャットでも、Enter で改行、<span class="send-key">Ctrl+Enter</span> で送信になります。</p>
+      <button id="turnOn" type="button" class="primary guide-main">オンにする</button>
+      <p class="guide-hint">Chrome の確認が出たら、許可してください。</p>
+      <p id="denied" class="guide-denied" hidden>許可されませんでした。もう一度押すと、Chrome の確認がまた出ます。</p>
+      <div class="guide-later">
+        <button id="later" type="button">あとで</button>
+        <p>あとからでも、SILHack の設定でオンにできます。</p>
+      </div>
+    </section>
+
+    <section id="doneView" class="guide-body" hidden>
+      <h1>オンにしました</h1>
+      <p>開いている Google Chat と Gmail は、再読み込みすると使えます。</p>
+      <button id="close" type="button" class="primary guide-main">閉じる</button>
+    </section>
+  </main>
+
+  <script src="../js/settings.js"></script>
+  <script src="../js/googlechat_access.js"></script>
+  <script src="googlechat.js"></script>
+</body>
+</html>

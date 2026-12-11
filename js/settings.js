@@ -25,6 +25,18 @@
     shift: 'newline',
     ctrl: 'newline'
   };
+  // Which Silva picture SILHack shows: the sly one (default) or the innocent one.
+  const ICON_STYLES = ['mischief', 'innocent'];
+  const ICON_ART = {
+    mischief: {
+      art: 'icons/silva-mischief.png',
+      toolbar: { 16: 'icons/icon16.png', 32: 'icons/icon32.png' }
+    },
+    innocent: {
+      art: 'icons/silva-innocent.png',
+      toolbar: { 16: 'icons/innocent/icon16.png', 32: 'icons/innocent/icon32.png' }
+    }
+  };
   const GEMINI_MODELS = ['keep', 'auto', 'hydrogen', 'neon', 'carbon'];
   const GEMINI_THINKING_LEVELS = ['keep', 'low', 'medium', 'high'];
   const LEGACY_GEMINI_MODES = {
@@ -41,7 +53,8 @@
     geminiThinkingLevel: 'keep',
     messengerCompositionGuardMs: 160,
     chatworkSidebarScrollLock: true,
-    chatworkMarkdownAutoPaste: false
+    chatworkMarkdownAutoPaste: false,
+    iconStyle: 'mischief'
   };
 
   function buildKeys(pick) {
@@ -104,6 +117,9 @@
       normalized.chatworkSidebarScrollLock = inputSites.chatwork !== false;
     }
     normalized.chatworkMarkdownAutoPaste = input.chatworkMarkdownAutoPaste === true;
+    if (ICON_STYLES.includes(input.iconStyle)) {
+      normalized.iconStyle = input.iconStyle;
+    }
     return normalized;
   }
 
@@ -140,6 +156,8 @@
     KEY_SITES,
     KEY_COMBOS,
     DEFAULT_SETTINGS,
+    ICON_STYLES,
+    ICON_ART,
     normalizeSettings,
     loadSettings,
     saveSettings

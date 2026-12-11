@@ -46,8 +46,31 @@ body.popup-view {
 }
 
 .popup-view .page-header {
+  align-items: center;
   gap: 12px;
   margin-bottom: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.brand-art {
+  flex: none;
+  width: 72px;
+  height: 72px;
+}
+
+.popup-view .brand {
+  gap: 10px;
+}
+
+.popup-view .brand-art {
+  width: 48px;
+  height: 48px;
 }
 
 h1,
@@ -394,6 +417,54 @@ input:disabled {
   color: var(--accent-strong);
 }
 
+button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+button.primary:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  color: #ffffff;
+}
+
+button.primary:active {
+  border-color: #1a5c17;
+  background: #1a5c17;
+}
+
+/* Google Chat before the person allows it: the key cells give way to one button. */
+.key-table .access-cell {
+  display: none;
+  text-align: left;
+}
+
+.key-table tr.needs-access .access-cell {
+  display: table-cell;
+}
+
+.key-table tr.needs-access td:not(.access-cell) {
+  display: none;
+}
+
+.key-table tr.needs-access .site-toggle input {
+  visibility: hidden;
+}
+
+.key-table tr.needs-access .site-toggle {
+  cursor: default;
+}
+
+.access-cell button {
+  min-height: 30px;
+  padding: 5px 14px;
+}
+
+.popup-view .key-table .access-cell button {
+  width: auto;
+}
+
 .page-actions {
   display: flex;
   align-items: center;
@@ -418,4 +489,68 @@ input:disabled {
 .status {
   min-height: 22px;
   padding: 2px 4px;
+}
+
+/* Picture picker: the whole card is the choice. */
+.icon-choices {
+  display: flex;
+  gap: 12px;
+}
+
+.icon-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 128px;
+  padding: 12px 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.icon-choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.icon-choice img {
+  width: 72px;
+  height: 72px;
+}
+
+.icon-choice span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.icon-choice:hover {
+  border-color: var(--accent);
+  background: #f1f7ee;
+}
+
+.icon-choice:active {
+  background: #dcefd6;
+}
+
+.icon-choice:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--accent-soft);
+}
+
+.icon-choice:has(input:checked) span {
+  color: var(--accent-strong);
+}
+
+.icon-choice:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

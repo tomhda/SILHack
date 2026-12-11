@@ -22,9 +22,11 @@
 
   const settingsHelper = globalThis.SILHackSettings;
   const updateNoticeHelper = globalThis.SILHackUpdateNotice;
+  const googleChat = globalThis.SILHackGoogleChat;
   const KEY_SITES = settingsHelper.KEY_SITES;
   const KEY_COMBOS = settingsHelper.KEY_COMBOS;
   let settings = settingsHelper.normalizeSettings();
+  let googleChatAccess = false;
   let saveTimerId = 0;
 
   const keyTable = document.getElementById('keyTable');
@@ -45,12 +47,15 @@
   const updateNoticeVersion = document.getElementById('updateNoticeVersion');
   const updateNoticeList = document.getElementById('updateNoticeList');
   const dismissUpdateNotice = document.getElementById('dismissUpdateNotice');
+  const brandArt = document.querySelector('.brand-art');
+  const iconChoices = document.querySelectorAll('input[name="iconStyle"]');
 
   initialize();
 
   async function initialize() {
     buildKeyTable();
     settings = await settingsHelper.loadSettings();
+    googleChatAccess = await googleChat.hasAccess();
     render();
     bindEvents();
     await renderUpdateNotice();
@@ -113,6 +118,20 @@
         }
         cell.appendChild(group);
         row.appendChild(cell);
+      }
+
+      // Google Chat needs the person's permission first; until then the row offers it.
+      if (site === 'googlechat') {
+        const accessCell = document.createElement('td');
+        accessCell.className = 'access-cell';
+        accessCell.colSpan = KEY_COMBOS.length;
+        const accessButton = document.createElement('button');
+        accessButton.type = 'button';
+        accessButton.className = 'primary';
+        accessButton.id = 'googleChatAccess';
+        accessButton.textContent = 'オンにする';
+        accessCell.appendChild(accessButton);
+        row.appendChild(accessCell);
       }
       body.appendChild(row);
     }
@@ -186,6 +205,57 @@
     if (dismissUpdateNotice) {
       dismissUpdateNotice.addEventListener('click', dismissNotice);
     }
+
+    for (const choice of iconChoices) {
+      choice.addEventListener('change', () => {
+        if (!choice.checked) {
+          return;
+        }
+        settings.iconStyle = choice.value;
+        renderIconStyle();
+        queueSave();
+      });
+    }
+
+    keyTable.addEventListener('click', (event) => {
+      if (event.target?.closest?.('#googleChatAccess')) {
+        turnOnGoogleChat();
+      }
+    });
+
+    // Access can also be granted from the guide page or Chrome's extension settings.
+    if (globalThis.chrome?.permissions?.onAdded) {
+      chrome.permissions.onAdded.addListener(refreshGoogleChatAccess);
+      chrome.permissions.onRemoved.addListener(refreshGoogleChatAccess);
+    }
+  }
+
+  async function turnOnGoogleChat() {
+    // Chrome's confirmation can close the popup, so the popup hands over to the guide page.
+    if (document.body.classList.contains('popup-view')) {
+      chrome.tabs.create({ url: chrome.runtime.getURL(googleChat.GUIDE_PATH) });
+      window.close();
+      return;
+    }
+    let granted = false;
+    try {
+      granted = await googleChat.requestAccess();
+    } catch (error) {
+      granted = false;
+    }
+    if (!granted) {
+      status.textContent = 'Google Chat は許可されませんでした';
+      return;
+    }
+    googleChatAccess = true;
+    settings.sites.googlechat = true;
+    await saveNow();
+  }
+
+  async function refreshGoogleChatAccess() {
+    googleChatAccess = await googleChat.hasAccess();
+    settings = await settingsHelper.loadSettings();
+    render();
   }
 
   function render() {
@@ -207,14 +277,32 @@
     if (chatworkMarkdownAutoPaste) {
       chatworkMarkdownAutoPaste.checked = settings.chatworkMarkdownAutoPaste;
     }
+    renderIconStyle();
     renderAvailability();
+  }
+
+  function renderIconStyle() {
+    for (const choice of iconChoices) {
+      choice.checked = choice.value === settings.iconStyle;
+    }
+    const art = settingsHelper.ICON_ART[settings.iconStyle] || settingsHelper.ICON_ART.mischief;
+    if (brandArt) {
+      brandArt.src = `../${art.art}`;
+    }
   }
 
   // Settings that cannot take effect in the current state are shown disabled or hidden.
   function renderAvailability() {
     for (const row of keyTable.querySelectorAll('tbody tr[data-site]')) {
-      const enabled = settings.sites[row.dataset.site] !== false;
+      const needsAccess = row.dataset.site === 'googlechat' && !googleChatAccess;
+      const enabled = settings.sites[row.dataset.site] !== false && !needsAccess;
+      row.classList.toggle('needs-access', needsAccess);
       row.classList.toggle('is-off', !enabled);
+      const siteInput = row.querySelector('input[type="checkbox"][data-site]');
+      siteInput.disabled = needsAccess;
+      if (needsAccess) {
+        siteInput.checked = false;
+      }
       for (const radio of row.querySelectorAll('input[type="radio"]')) {
         radio.disabled = !enabled;
       }

@@ -9,9 +9,12 @@
 <body>
   <main class="shell">
     <header class="page-header">
-      <div>
-        <h1>SILHack-dev</h1>
-        <p>AIチャットとChatworkの入力補助を調整します。</p>
+      <div class="brand">
+        <img class="brand-art" src="../icons/silva-mischief.png" alt="">
+        <div>
+          <h1>SILHack-dev</h1>
+          <p>AIチャットとChatworkの入力補助を調整します。</p>
+        </div>
       </div>
       <div class="page-actions">
         <button id="reset" type="button" class="secondary">初期値に戻す</button>
@@ -81,11 +84,28 @@
       </div>
     </section>
 
+    <section class="section">
+      <h2>アイコン</h2>
+      <div class="icon-choices" role="radiogroup" aria-label="アイコン">
+        <label class="icon-choice">
+          <input type="radio" name="iconStyle" value="mischief">
+          <img src="../icons/silva-mischief.png" alt="">
+          <span>ちょいわる</span>
+        </label>
+        <label class="icon-choice">
+          <input type="radio" name="iconStyle" value="innocent">
+          <img src="../icons/silva-innocent.png" alt="">
+          <span>無邪気</span>
+        </label>
+      </div>
+    </section>
+
     <p id="status" class="status" role="status" aria-live="polite"></p>
   </main>
 
   <script src="../js/settings.js"></script>
   <script src="../js/update_notice.js"></script>
+  <script src="../js/googlechat_access.js"></script>
   <script src="options.js"></script>
 </body>
 </html>
