@@ -6,7 +6,8 @@
     claude: 'Claude',
     gemini: 'Gemini',
     perplexity: 'Perplexity',
-    messenger: 'Messenger'
+    messenger: 'Messenger',
+    googlechat: 'Google Chat'
   };
   const IS_MAC = /mac/i.test(navigator.userAgentData?.platform || navigator.platform || '');
   const KEY_LABELS = {

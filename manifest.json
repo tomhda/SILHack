@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SILHack-dev",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Choose whether Enter, Shift+Enter and Ctrl+Enter send or add a line on each chat site.",
   "permissions": ["storage"],
   "options_page": "options/options.html",
@@ -44,6 +44,14 @@
       ],
       "js": ["js/settings.js", "js/content.js"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://chat.google.com/*"
+      ],
+      "js": ["js/settings.js", "js/content.js"],
+      "run_at": "document_start",
+      "all_frames": true
     },
     {
       "matches": [

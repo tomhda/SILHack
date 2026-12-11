@@ -3,13 +3,14 @@
 
   const STORAGE_KEY = 'silhackSettings';
   // Sites whose Enter-key behavior SILHack controls.
-  const KEY_SITES = ['chatgpt', 'claude', 'gemini', 'perplexity', 'messenger'];
+  const KEY_SITES = ['chatgpt', 'claude', 'gemini', 'perplexity', 'messenger', 'googlechat'];
   const SITE_DEFAULTS = {
     chatgpt: true,
     claude: true,
     gemini: true,
     perplexity: true,
-    messenger: true
+    messenger: true,
+    googlechat: true
   };
   // enter = Enter alone, shift = Shift+Enter, ctrl = Ctrl+Enter (Cmd+Enter on macOS).
   const KEY_COMBOS = ['enter', 'shift', 'ctrl'];

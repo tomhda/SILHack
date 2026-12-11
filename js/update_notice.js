@@ -5,8 +5,8 @@
   const SEEN_VERSION_KEY = 'silhackUpdateNoticeSeenVersion';
   const MARK_SEEN_MESSAGE = 'silhack:updateNoticeSeen';
   const INSTALL_NOTES = {
-    '0.3.0': [
-      'ChatGPT / Claude / Gemini / Perplexity / MessengerでEnterキーの動作をそろえる',
+    '0.4.0': [
+      'ChatGPT / Claude / Gemini / Perplexity / Messenger / Google ChatでEnterキーの動作をそろえる',
       '初期設定はEnter・Shift+Enterで改行、Ctrl+Enter（Macは⌘+Enter）で送信',
       'サイトごとに各キーの動作（改行・送信）を変更可能',
       'Geminiを開いたときのモデルと思考レベルを指定可能',
@@ -15,10 +15,9 @@
     ]
   };
   const RELEASE_NOTES = {
-    '0.3.0': [
-      'サイトごとにEnter / Shift+Enter / Ctrl+Enterの動作（改行・送信）を選べるように変更',
-      'Geminiの新しいモデル選択（Hydrogen / Neon / Carbon・思考レベル）に対応',
-      'ChatGPT / Claude / Gemini / Perplexityの最新の画面に合わせてキー操作を修正'
+    '0.4.0': [
+      'Google Chatに対応（Gmailの中のチャットも含む）',
+      'Google Chatではメッセージの編集中も同じキーで改行・更新'
     ]
   };
 

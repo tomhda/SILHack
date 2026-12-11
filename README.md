@@ -28,6 +28,7 @@
 | Gemini | `gemini.google.com` | キーの割り当て + モデルと思考レベルの選択 |
 | Perplexity | `perplexity.ai`, `www.perplexity.ai` | キーの割り当て |
 | Messenger | `messenger.com`, `www.messenger.com` | キーの割り当て（IME 考慮） |
+| Google Chat | `chat.google.com`（Gmail 内のチャットを含む） | キーの割り当て（メッセージの編集欄を含む） |
 | Chatwork | `chatwork.com`, `www.chatwork.com` | ルーム一覧のスクロール止め + Markdown 貼り付けの変換 |
 
 ## インストール方法（ローカル）
@@ -46,7 +47,7 @@
 ## キーの割り当て
 
 - 「改行」は、そのサイトで `Shift+Enter` を押したときと同じ改行を入れる
-- 「送信」は、入力欄の近くにある送信ボタンを押す
+- 「送信」は、入力欄の近くにある送信ボタンを押す（Google Chat でメッセージを編集しているときは「更新」ボタン）
 - `Alt` や `Ctrl+Shift` を組み合わせたキーは、サイト本来の動作のまま
 - 候補の一覧（メンションなど）が開いているときの `Enter` は、候補の確定に使う
 

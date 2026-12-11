@@ -79,6 +79,23 @@
         'div[aria-label*="Press Enter to send" i]'
       ],
       editableGuard: (el) => isMessengerComposer(el)
+    },
+    googlechat: {
+      editableSelectors: [
+        'div[contenteditable="true"][role="textbox"][g_editable="true"]',
+        'div[contenteditable="true"][role="textbox"]'
+      ],
+      // Match the send button by its exact name: the schedule-send button next to it
+      // ("送信日時を設定" / "Schedule message") also contains the word "send".
+      // When a sent message is being edited, its "更新" (update) button takes the place of send.
+      sendButtonSelectors: [
+        'button[aria-label="メッセージを送信"]',
+        'button[aria-label="Send message"]',
+        'button[jsname="GBTyxb"]',
+        'button[data-id="update"]'
+      ],
+      // Only the message boxes that have their own send or update button.
+      editableGuard: (el) => Boolean(findGoogleChatComposerScope(el))
     }
   };
 
@@ -92,7 +109,7 @@
   let runtimeSettings = settingsHelper?.normalizeSettings
     ? settingsHelper.normalizeSettings()
     : {
-        sites: { chatgpt: true, claude: true, gemini: true, perplexity: true, messenger: true },
+        sites: { chatgpt: true, claude: true, gemini: true, perplexity: true, messenger: true, googlechat: true },
         keys: {},
         geminiModel: 'keep',
         geminiThinkingLevel: 'keep',
@@ -159,7 +176,7 @@
     // Listen on window, not document: sites such as ChatGPT bind their own shortcuts
     // (e.g. Ctrl+Enter = send in background) on window, which fires before document.
     window.addEventListener('keydown', handleKeydown, true);
-    if (site === 'messenger' || site === 'perplexity' || site === 'chatgpt' || site === 'claude') {
+    if (site === 'messenger' || site === 'perplexity' || site === 'chatgpt' || site === 'claude' || site === 'googlechat') {
       window.addEventListener('keyup', handleKeyup, true);
     }
     window.addEventListener('blur', () => {
@@ -312,7 +329,8 @@
       return;
     }
 
-    if (site === 'chatgpt') {
+    if (site === 'chatgpt' || site === 'googlechat') {
+      // Google Chat adds its own line on Shift+Enter; the browser's Enter would differ from it.
       event.preventDefault();
       event.stopImmediatePropagation();
       enterHandledOnKeydown = true;
@@ -710,6 +728,21 @@
     if (host === 'www.messenger.com' || host === 'messenger.com') {
       return 'messenger';
     }
+    // Also the chat windows inside Gmail, which are frames from chat.google.com.
+    if (host === 'chat.google.com') {
+      return 'googlechat';
+    }
+    return null;
+  }
+
+  // The nearest ancestor that holds the message box's own send button.
+  function findGoogleChatComposerScope(el) {
+    let node = el?.parentElement || null;
+    for (let depth = 0; node && depth < 8; depth += 1, node = node.parentElement) {
+      if (node.querySelector(SITE_CONFIGS.googlechat.sendButtonSelectors.join(','))) {
+        return node;
+      }
+    }
     return null;
   }
 
@@ -855,6 +888,9 @@
     const scopes = getEditableLocalScopes(editable);
     if (site === 'messenger') {
       addUniqueElement(scopes, editable?.closest?.('[role="main"]'));
+    }
+    if (site === 'googlechat') {
+      addUniqueElement(scopes, findGoogleChatComposerScope(editable));
     }
     return scopes;
   }
@@ -1011,6 +1047,19 @@
 
 
   function triggerSend(editable) {
+    if (site === 'googlechat') {
+      // Other message boxes (a thread, another chat window) can be open at the same time,
+      // so only this box's own button is pressed. It is disabled while the box is empty.
+      const ownButton = findUsableSendButtonInScope(
+        findGoogleChatComposerScope(editable),
+        config.sendButtonSelectors
+      );
+      if (ownButton) {
+        ownButton.click();
+      }
+      return;
+    }
+
     const button = findSendButton(config.sendButtonSelectors, editable);
     if (button) {
       button.click();
